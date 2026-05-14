@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>vinhclothes.com | Thời trang đương đại – Giảm 30%</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* === ZARA INSPIRED: TỐI GIẢN, ĐẲNG CẤP, NHIỀU KHOẢNG TRẮNG === */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Header cao cấp */
+        .site-header {
+            background: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(0px);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 24px 0;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: #000000;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: #4a4a4a;
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #222;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #a67c52;
+        }
+
+        /* Hero section – Zara style */
+        .hero {
+            margin: 40px 0 56px;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content .badge {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #a67c52;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            color: #3a3a3a;
+            max-width: 480px;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 14px 34px;
+            border-radius: 0px;
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #111;
+            color: #111;
+            margin-left: 16px;
+        }
+
+        .btn-outline:hover {
+            background: #111;
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+            background: #f4f4f4;
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #aaaaaa;
+        }
+
+        /* Flash sale 30% */
+        .sale-banner {
+            background: #f5f1eb;
+            padding: 28px 0;
+            text-align: center;
+            margin: 20px 0 56px;
+            border-top: 1px solid #e2dcd4;
+            border-bottom: 1px solid #e2dcd4;
+        }
+
+        .sale-banner h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+        }
+
+        .sale-banner span {
+            font-weight: 800;
+            color: #b1622c;
+            background: #fff0e5;
+            padding: 4px 12px;
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        /* Section title Zara-style */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            margin-bottom: 42px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #a67c52;
+        }
+
+        /* Products grid – clean, cards không viền nặng */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 40px 28px;
+            margin: 32px 0 70px;
+        }
+
+        .product-card {
+            background: #fff;
+            transition: all 0.25s ease;
+            cursor: default;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-img {
+            background: #f8f8f8;
+            aspect-ratio: 3 / 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #3a3a3a;
+            margin-bottom: 18px;
+            transition: 0.2s;
+            overflow: hidden;
+        }
+
+        .product-info {
+            text-align: left;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .product-desc {
+            font-size: 0.75rem;
+            color: #6b6b6b;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .price-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 8px 0 12px;
+        }
+
+        .price-current {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #b1622c;
+        }
+
+        .price-old {
+            font-size: 0.9rem;
+            color: #a3a3a3;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: #d9e3e8;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            color: #1f2f36;
+            display: inline-block;
+        }
+
+        .product-action {
+            margin-top: 16px;
+        }
+
+        .btn-sm {
+            background: none;
+            border: 1px solid #ccc;
+            padding: 8px 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            color: #111;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-sm:hover {
+            background: #000;
+            border-color: #000;
+            color: white;
+        }
+
+        /* brand story tối giản */
+        .brand-story {
+            margin: 48px 0 56px;
+            border-top: 1px solid #ececec;
+            padding-top: 48px;
+        }
+
+        .story-inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: space-between;
+        }
+
+        .story-text h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .story-text p {
+            color: #4c4c4c;
+            line-height: 1.5;
+            max-width: 500px;
+        }
+
+        .footer {
+            background-color: #fafaf9;
+            border-top: 1px solid #e2e2e2;
+            padding: 48px 0 32px;
+            margin-top: 48px;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p {
+            font-size: 0.8rem;
+            margin: 8px 0;
+            color: #3c3c3c;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 48px;
+            font-size: 0.7rem;
+            color: #6f6f6f;
+            border-top: 1px solid #e2e2e2;
+            padding-top: 28px;
+        }
+
+        @media (max-width: 780px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="logo">
+            <a href="#">vinhclothes<span>.com</span></a>
+        </div>
+        <div class="nav-links">
+            <a href="#women">NỮ</a>
+            <a href="#men">NAM</a>
+            <a href="#sale">SALE 30%</a>
+            <a href="#story">THƯƠNG HIỆU</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Zara style -->
+    <div class="container hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="badge">Bộ sưu tập mới thu/đông</div>
+                <h1>Phong cách đương đại<br>Giảm đến 30%</h1>
+                <p>Lấy cảm hứng từ những đường cắt tinh tế, chất liệu cao cấp. Giá đã bao gồm ưu đãi đặc biệt – chỉ có tại vinhclothes.com</p>
+                <div>
+                    <a href="#sanpham" class="btn">Khám phá ngay</a>
+                    <a href="#sale" class="btn btn-outline">Bộ sưu tập giảm 30%</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-tshirt"></i> <i class="fas fa-vest" style="margin-left: 20px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner giảm giá 30% nổi bật -->
+    <div class="sale-banner">
+        <div class="container">
+            <h2>✨ GIẢM <span>30%</span> TOÀN BỘ SẢN PHẨM ZARA STYLE ✨</h2>
+            <p style="margin-top: 8px; font-size: 0.85rem;">Áp dụng tự động – Giá hiển thị đã là giá sau giảm</p>
+        </div>
+    </div>
+
+    <!-- Sản phẩm trưng bày Zara style + giảm giá 30% -->
+    <div class="container" id="sanpham">
+        <h2 class="section-title" id="women">👗 Dành cho nữ – thanh lịch & hiện đại</h2>
+        <div class="products-grid" id="women-products"></div>
+
+        <h2 class="section-title" id="men" style="margin-top: 20px;">🧥 Dành cho nam – phóng khoáng & tinh tế</h2>
+        <div class="products-grid" id="men-products"></div>
+
+        <h2 class="section-title" id="sale">🔥 Phụ kiện & extra – giảm 30%</h2>
+        <div class="products-grid" id="accessories-products"></div>
+    </div>
+
+    <!-- Brand story Zara vibe -->
+    <div class="container brand-story" id="story">
+        <div class="story-inner">
+            <div class="story-text">
+                <h3>vinhclothes.com</h3>
+                <p>Cảm hứng từ những runway toàn cầu, chúng tôi mang đến các thiết kế không lỗi mốt, form dáng chuẩn châu Âu với mức giá dễ tiếp cận. Mỗi sản phẩm tại đây đều được tuyển chọn kỹ lưỡng, lấy cảm hứng từ Zara nhưng có mức giá tốt hơn 30% nhờ tối ưu vận hành. Sành điệu không cần đắt đỏ.</p>
+                <p style="margin-top: 20px;"><strong>#vinhclothes</strong> – Nơi thời trang gặp gỡ cá tính.</p>
+            </div>
+            <div class="story-text">
+                <h3>Cam kết</h3>
+                <p>✅ Miễn phí đổi size trong 30 ngày<br>✅ Chất liệu cao cấp, form chuẩn<br>✅ Giá đã gồm thuế & giảm 30% so với giá thị trường<br>✅ Giao hàng toàn quốc</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>vinhclothes.com</h4>
+                <p>Thời trang Zara style – giảm 30%</p>
+                <p>Hệ thống showroom: 45 Lê Duẩn, Q1, TP.HCM</p>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách</h4>
+                <p>Đổi trả 30 ngày</p>
+                <p>Vận chuyển nhanh</p>
+                <p>Thanh toán an toàn</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kết nối</h4>
+                <p><i class="fab fa-instagram"></i> @vinhclothes</p>
+                <p><i class="fab fa-facebook"></i> /vinhclothes.vn</p>
+                <p>Hotline: 1800 3030</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 vinhclothes.com – Tất cả sản phẩm đều được niêm yết giá sau khi giảm 30% so với giá gốc tham khảo.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ------ DANH SÁCH SẢN PHẨM PHONG CÁCH ZARA, GIÁ GỐC THAM KHẢO VÀ ÁP DUNG GIẢM 30% ------
+    // Mỗi sản phẩm có tên, mô tả, giá gốc (originalPrice) sẽ tự động tính giá sau giảm = originalPrice * 0.7
+    // Hiển thị giá hiện tại = đã giảm 30%, kèm giá cũ gạch ngang.
+    
+    const productCategories = {
+        women: [
+            { name: "Blazer Relaxed Fit", desc: "Vải tweed pha len, form rộng, cổ ve đẹp", originalPrice: 1890000 },
+            { name: "Đầm sơ mi trắng", desc: "Chất linen pha cotton, thanh lịch cho công sở", originalPrice: 1250000 },
+            { name: "Chân váy bút chì", desc: "Màu đen cơ bản, co giãn 4 chiều", originalPrice: 890000 },
+            { name: "Áo len cổ lọ mỏng", desc: "Cashmere blend, nhẹ ấm, dáng ôm nhẹ", originalPrice: 1390000 },
+            { name: "Quần ống suông cao cấp", desc: "Phối cùng blazer tạo set sang trọng", originalPrice: 1150000 }
+        ],
+        men: [
+            { name: "Sơ mi Oxford oversized", desc: "Trắng, xanh nhạt – form chuẩn Zara", originalPrice: 990000 },
+            { name: "Quần tây kaki slim", desc: "Tối giản, ủi phẳng, màu be và đen", originalPrice: 1190000 },
+            { name: "Áo thun cổ trụ", desc: "Cotton pima dày dặn, 5 màu", originalPrice: 590000 },
+            { name: "Blazer nam 2 nút", desc: "Len pha polyester, may đo tinh tế", originalPrice: 2250000 },
+            { name: "Hoodie unisex trơn", desc: "Nỉ cá sấu, form rộng trẻ trung", originalPrice: 1050000 }
+        ],
+        accessories: [
+            { name: "Túi da mini crossbody", desc: "Da thật, tone nâu & đen", originalPrice: 1250000 },
+            { name: "Thắt lưng bản to", desc: "Kim loại mờ, phong cách minimal", originalPrice: 690000 },
+            { name: "Mũ len cashmere", desc: "Mũ beanie cao cấp", originalPrice: 550000 },
+            { name: "Kính mát gọng vuông", desc: "Chống UV, thiết kế thời trang", originalPrice: 890000 },
+            { name: "Vớ cổ cao unisex", desc: "Bộ 3 đôi cotton Nhật", originalPrice: 290000 }
+        ]
+    };
+
+    // Hàm định dạng tiền VNĐ
+    function formatPrice(price) {
+        return price.toLocaleString('vi-VN');
+    }
+
+    // Render 1 danh sách sản phẩm
+    function renderProductGrid(productsArray, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        let html = '';
+        for (let prod of productsArray) {
+            const priceAfterDiscount = prod.originalPrice * 0.7;   // giảm 30%
+            const priceRounded = Math.round(priceAfterDiscount / 1000) * 1000; // làm tròn đẹp
+            const discountAmount = prod.originalPrice - priceRounded;
+            const discountPercent = 30;
+            
+            html += `
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas ${getRandomIcon(prod.name)}" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${prod.name}</div>
+                        <div class="product-desc">${prod.desc}</div>
+                        <div class="price-wrapper">
+                            <span class="price-current">${formatPrice(priceRounded)}₫</span>
+                            <span class="price-old">${formatPrice(prod.originalPrice)}₫</span>
+                            <span class="discount-badge">-30%</span>
+                        </div>
+                        <div class="product-action">
+                            <button class="btn-sm" onclick="quickBuy('${prod.name}', ${priceRounded})">MUA NGAY</button>
+                            <button class="btn-sm" style="margin-left: 8px;" onclick="alert('🔍 Chi tiết: ${prod.name} | Đã giảm 30% chỉ còn ${formatPrice(priceRounded)}₫ (tiết kiệm ${formatPrice(Math.round(prod.originalPrice - priceRounded))}₫)')">Xem thử</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    // Xử lý icon phong cách thời trang
+    function getRandomIcon(productName) {
+        const lowerName = productName.toLowerCase();
+        if (lowerName.includes('blazer') || lowerName.includes('vest')) return 'fa-vest';
+        if (lowerName.includes('đầm') || lowerName.includes('váy')) return 'fa-female';
+        if (lowerName.includes('sơ mi') || lowerName.includes('áo')) return 'fa-user-tie';
+        if (lowerName.includes('quần')) return 'fa-tshirt';
+        if (lowerName.includes('túi')) return 'fa-bag-shopping';
+        if (lowerName.includes('mũ')) return 'fa-hat-cowboy';
+        if (lowerName.includes('kính')) return 'fa-glasses';
+        if (lowerName.includes('thắt lưng')) return 'fa-belt';
+        return 'fa-shirt';
+    }
+
+    // Hàm mua nhanh demo
+    window.quickBuy = (name, price) => {
+        alert(`🛍 Đã thêm "${name}" vào giỏ hàng! \n💰 Giá sale 30%: ${formatPrice(price)}₫ (đã tiết kiệm 30%). Cảm ơn bạn đã mua sắm tại vinhclothes.com`);
+    };
+
+    // render toàn bộ trang
+    function init() {
+        renderProductGrid(productCategories.women, 'women-products');
+        renderProductGrid(productCategories.men, 'men-products');
+        renderProductGrid(productCategories.accessories, 'accessories-products');
+    }
+
+    // Smooth scroll cho menu
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                const targetElem = document.querySelector(targetId);
+                if (targetElem) {
+                    e.preventDefault();
+                    targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+
+    document.querySelectorAll('.btn[href^="#"]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (hash && hash !== '#') {
+                const el = document.querySelector(hash);
+                if (el) {
+                    e.preventDefault();
+                    el.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    init();
+</script>
+</body>
+</html>
